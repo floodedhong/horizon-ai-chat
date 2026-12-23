@@ -1,0 +1,13 @@
+id = "ai_chat"
+name = "AiChat"
+version = "0.1.0"
+description = "In-game @豆包 AI chat with a first-person view-frustum snapshot; OP/admin requests are gated to the external gateway and Horizon MCP, normal players only get mod read tools."
+authors = []
+api = "0.2"
+# Server-side only: players connect with a vanilla/Horizon client and need no mod.
+side = "server"
+capabilities = ["registries"]
+
+[wasm]
+sha512 = "5856f308840d403c536b65a0eb5ca6630a25a2723998266d622182daec523270a9d3e20a45b864109215284e4f953371f48f9d2a3d378d31b9ec562f5968a8b4"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
