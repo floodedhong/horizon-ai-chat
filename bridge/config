@@ -1,0 +1,53 @@
+# AiChat bridge configuration (TOML syntax; file name: bridge/config).
+# The bridge is a single local agent process: it reads the mod's queue files,
+# calls the model, and writes the reply back. Keep it on the machine that hosts
+# the Horizon server (it needs the world files and the horizon-server exe).
+#
+# NOTE: Do not rename this file to config.toml. `cargo horizon-mod build` rejects
+# extra .toml files inside the project, so this file intentionally has no suffix.
+
+[bridge]
+# Server folder. Adjust these two paths for your Horizon installation.
+# The mod's data lives under:
+#   <server_dir>/world/horizon-mod-data/ai_chat/
+# For the launcher SMP server this is usually:
+#   C:/Users/<YourName>/AppData/Roaming/horizon-launcher/servers/smp
+server_dir = 'C:/path/to/horizon-launcher/servers/smp'
+# Optional direct override of the mod data folder; leave empty to derive from server_dir.
+data_dir = ''
+# Runtime executable used for `horizon-server.exe --dir <server_dir> mcp` (OP requests only).
+horizon_server_exe = 'C:/path/to/horizon-launcher/server-runtime/current/horizon-server.exe'
+poll_interval_seconds = 0.15
+# Relative to this config file unless absolute.
+audit_log = 'audit.log'
+
+[agent]
+# Max model tool-call rounds per request (then the bridge stops).
+max_tool_rounds = 8
+# Tool results (e.g. MCP logs/status) are truncated to this many characters.
+max_tool_result_chars = 12000
+# Final reply cap in characters (the mod also splits/lines/truncates for chat).
+max_reply_chars = 1800
+
+[provider]
+# "mock" works offline and answers from the snapshot (and calls horizon_status
+# for an OP message that mentions MCP/服务器状态, if MCP is available).
+# Set "openai" with an OpenAI-compatible /chat/completions endpoint for real AI.
+kind = 'openai'
+base_url = 'https://openrouter.ai/api/v1'
+# Prefer leaving api_key empty and setting the env var instead of storing a secret here.
+# PowerShell: $env:OPENROUTER_API_KEY = 'sk-or-v1-...'
+api_key = ''
+api_key_env = 'OPENROUTER_API_KEY'
+model = 'nvidia/nemotron-3.5-lightning:free'
+# Optional fallback order. The bridge retries the next model on 429/5xx/network errors
+# or an empty reply. OpenRouter free models share upstream pools and may be rate-limited.
+models = [
+  'nvidia/nemotron-3.5-lightning:free',
+  'google/gemma-4-31b-it:free',
+  'nvidia/nemotron-3.5-super-vl:free',
+  'openrouter/free',
+]
+timeout_seconds = 90
+max_tokens = 4096
+temperature = 0.2
