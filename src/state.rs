@@ -546,7 +546,7 @@ fn matches_alias_exact(target: &str, aliases: &[String]) -> bool {
 }
 
 /// Match an alias at the start of `s`; ASCII aliases require a non-identifier
-/// boundary so `@doubao123` does not trigger `doubao`.
+/// boundary so `@gpt123` does not trigger `gpt`.
 fn match_alias_with_rest<'a>(s: &'a str, alias: &str) -> Option<&'a str> {
     let prefix = s.get(..alias.len())?;
     if !prefix.eq_ignore_ascii_case(alias) {
@@ -598,24 +598,24 @@ fn build_request_json(
     snapshot: &frustum::FrustumSnapshot,
 ) -> String {
     let mut out = String::with_capacity(1024);
-    out.push_str("{\"protocol\":1,\"request_id\":");
+    out.push_str("{\u005c"protocol\u005c":1,\u005c"request_id\u005c":");
     push_json_string(&mut out, id);
-    out.push_str(",\"player\":");
+    out.push_str(",\u005c"player\u005c":");
     push_json_string(&mut out, player_name);
-    out.push_str(",\"player_uuid\":");
+    out.push_str(",\u005c"player_uuid\u005c":");
     push_json_string(&mut out, player_uuid);
-    out.push_str(",\"is_op\":");
+    out.push_str(",\u005c"is_op\u005c":");
     out.push_str(if is_op { "true" } else { "false" });
-    out.push_str(",\"permission_level\":");
+    out.push_str(",\u005c"permission_level\u005c":");
     let _ = write!(out, "{}", permission_level);
-    out.push_str(",\"public\":");
+    out.push_str(",\u005c"public\u005c":");
     out.push_str(if public { "true" } else { "false" });
-    out.push_str(",\"message\":");
+    out.push_str(",\u005c"message\u005c":");
     push_json_string(&mut out, message);
-    out.push_str(",\"view\":");
+    out.push_str(",\u005c"view\u005c":");
     out.push_str(&snapshot.to_json());
     // Extra numeric mirror for potential gateway-side inspection.
-    out.push_str(",\"view_max_distance\":");
+    out.push_str(",\u005c"view_max_distance\u005c":");
     push_json_number(&mut out, snapshot.max_distance);
     out.push('}');
     out
@@ -626,7 +626,7 @@ mod tests {
     use super::*;
 
     fn aliases() -> Vec<String> {
-        vec!["豆包".to_string(), "doubao".to_string()]
+        vec!["豆包".to_string(), "gpt".to_string()]
     }
 
     #[test]
@@ -635,8 +635,8 @@ mod tests {
         assert_eq!(extract_public_wake("@豆包 你好", &a), Some("你好"));
         assert_eq!(extract_public_wake("@豆包你好", &a), Some("你好"));
         assert_eq!(extract_public_wake("@豆包：看前面", &a), Some("看前面"));
-        assert_eq!(extract_public_wake("@DouBao, hi", &a), Some("hi"));
-        assert_eq!(extract_public_wake("@doubao123 hi", &a), None);
+        assert_eq!(extract_public_wake("@GPT, hi", &a), Some("hi"));
+        assert_eq!(extract_public_wake("@gpt123 hi", &a), None);
         assert_eq!(extract_public_wake("hi @豆包", &a), None);
         assert_eq!(extract_public_wake("@豆包", &a), Some(""));
     }
@@ -645,7 +645,7 @@ mod tests {
     fn private_command_parsing() {
         let a = aliases();
         assert!(matches_alias_exact("豆包", &a));
-        assert!(matches_alias_exact("DOUBAO", &a));
+        assert!(matches_alias_exact("GPT", &a));
         assert!(!matches_alias_exact("豆包2", &a));
         assert_eq!(split_once_ws("msg 豆包 你好").unwrap().0, "msg");
         assert_eq!(split_once_ws("msg 豆包 你好").unwrap().1, " 豆包 你好");
