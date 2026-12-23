@@ -1,6 +1,6 @@
 # horizon-ai-chat
 
-Experimental server-side [Horizon](https://github.com/horizon-mc) mod: in-game AI chat with a **first-person view-frustum snapshot**, a single external agent bridge, and **permission-gated Horizon MCP tools**.
+Experimental server-side [Horizon](https://gitlab.com/horizon-rust/horizon) mod: in-game AI chat with a **first-person view-frustum snapshot**, a single external agent bridge, and **permission-gated Horizon MCP tools**.
 
 Players wake the bot on public chat with `@豆包 <question>` / `@doubao <question>`, or in private with `/msg 豆包 <question>`. Normal players only get read-only snapshot tools. OP/admin requests can proxy Horizon MCP server tools (`status`, `run_command`, `op`, `ban`, `stop`, etc.) through the bridge.
 
