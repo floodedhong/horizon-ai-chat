@@ -1,0 +1,22 @@
+# Build output / local Horizon SDK
+target/
+.horizon/
+mod.wasm
+*.hmod
+
+# Bridge runtime files
+bridge/audit.log
+bridge/audit.log.*
+bridge/config.local
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
