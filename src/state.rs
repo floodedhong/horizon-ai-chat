@@ -598,24 +598,24 @@ fn build_request_json(
     snapshot: &frustum::FrustumSnapshot,
 ) -> String {
     let mut out = String::with_capacity(1024);
-    out.push_str("{\u005c"protocol\u005c":1,\u005c"request_id\u005c":");
+    out.push_str("{\"protocol\":1,\"request_id\":");
     push_json_string(&mut out, id);
-    out.push_str(",\u005c"player\u005c":");
+    out.push_str(",\"player\":");
     push_json_string(&mut out, player_name);
-    out.push_str(",\u005c"player_uuid\u005c":");
+    out.push_str(",\"player_uuid\":");
     push_json_string(&mut out, player_uuid);
-    out.push_str(",\u005c"is_op\u005c":");
+    out.push_str(",\"is_op\":");
     out.push_str(if is_op { "true" } else { "false" });
-    out.push_str(",\u005c"permission_level\u005c":");
+    out.push_str(",\"permission_level\":");
     let _ = write!(out, "{}", permission_level);
-    out.push_str(",\u005c"public\u005c":");
+    out.push_str(",\"public\":");
     out.push_str(if public { "true" } else { "false" });
-    out.push_str(",\u005c"message\u005c":");
+    out.push_str(",\"message\":");
     push_json_string(&mut out, message);
-    out.push_str(",\u005c"view\u005c":");
+    out.push_str(",\"view\":");
     out.push_str(&snapshot.to_json());
     // Extra numeric mirror for potential gateway-side inspection.
-    out.push_str(",\u005c"view_max_distance\u005c":");
+    out.push_str(",\"view_max_distance\":");
     push_json_number(&mut out, snapshot.max_distance);
     out.push('}');
     out
