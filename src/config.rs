@@ -46,7 +46,7 @@ impl Default for Config {
         Self {
             enabled: true,
             bot_name: "豆包".to_string(),
-            wake_aliases: vec!["豆包".to_string(), "doubao".to_string()],
+            wake_aliases: vec!["豆包".to_string(), "gpt".to_string()],
             admins: Vec::new(),
             op_permission_level: 2,
             snapshot_max_distance: 24.0,
@@ -113,7 +113,7 @@ pub fn default_config_text() -> &'static str {
 enabled = true
 bot_name = "豆包"
 # Public chat is triggered by @<alias>; private chat by /msg <alias> ... (/tell /w too).
-wake_aliases = ["豆包", "doubao"]
+wake_aliases = ["豆包", "gpt"]
 # Extra players trusted to use Horizon MCP tools even without an OP permission level.
 admins = []
 # Vanilla permission level needed to be treated as an OP (2 = normal operator).
