@@ -2,7 +2,7 @@
 
 Experimental server-side [Horizon](https://gitlab.com/horizon-rust/horizon) mod: in-game AI chat with a **first-person view-frustum snapshot**, a single external agent bridge, and **permission-gated Horizon MCP tools**.
 
-Players wake the bot on public chat with `@豆包 <question>` / `@doubao <question>`, or in private with `/msg 豆包 <question>`. Normal players only get read-only snapshot tools. OP/admin requests can proxy Horizon MCP server tools (`status`, `run_command`, `op`, `ban`, `stop`, etc.) through the bridge.
+Players wake the bot on public chat with `@豆包 <question>` / `@gpt <question>`, or in private with `/msg 豆包 <question>`. Normal players only get read-only snapshot tools. OP/admin requests can proxy Horizon MCP server tools (`status`, `run_command`, `op`, `ban`, `stop`, etc.) through the bridge.
 
 > **Status: experimental prototype, not a polished turnkey plugin.**
 > Tested on Horizon Nightly **2026-12-20 · c666da0**, Minecraft **26.3**, mod API **0.2**, side = `server`.
@@ -12,7 +12,7 @@ Players wake the bot on public chat with `@豆包 <question>` / `@doubao <questi
 
 - **Server-side only `.hmod`**: players connect with a normal Horizon/vanilla client; no client mod needed.
 - **Two wake paths**:
-  - Public chat `@豆包 <text>` / `@doubao <text>`: original message stays public, answer is broadcast publicly.
+  - Public chat `@豆包 <text>` / `@gpt <text>`: original message stays public, answer is broadcast publicly.
   - `/msg 豆包 <text>` (`/tell`, `/w`): original command is cancelled and the answer is sent privately to the asker.
 - **Authoritative identity check**: identity comes from the server-side player object (`permission_level >= op_permission_level`, default 2) or the `admins` config list. Claiming to be OP in chat does nothing.
 - **First-person snapshot**: server-side frustum ray/AABB sampling of visible entities and blocks around the player's eyes and view direction. Does not rely on client rendering or client nameplates.
@@ -109,7 +109,7 @@ Important config keys (all are configurable; after first launch the generated fi
 
 | Section | Keys |
 | --- | --- |
-| `[general]` | `enabled`, `bot_name`, `wake_aliases` (default `豆包`, `doubao`), `admins` (names/UUIDs), `op_permission_level` (default 2) |
+| `[general]` | `enabled`, `bot_name`, `wake_aliases` (default `豆包`, `gpt`), `admins` (names/UUIDs), `op_permission_level` (default 2) |
 | `[snapshot]` | `snapshot_max_distance`, `horizontal_fov`, `vertical_fov`, `ray_columns`, `ray_rows`, `max_entities`, `max_blocks`, `max_transparent_blocks`, `include_other_players`, `include_transparent_blocks` |
 | `[actionbar]` | `enabled`, `actionbar_frame_ticks`, `actionbar_done_hold_ticks`, `busy_frames`, `tool_frames`, `answering_frames`, `done_text` |
 | `[bridge]` | `request_poll_ticks`, `request_timeout_seconds`, `max_message_chars`, `cooldown_seconds`, `max_reply_lines`, `max_reply_chars_per_line` |
@@ -203,7 +203,7 @@ Set `kind = 'mock'` in `[provider]` to test the queue, snapshot, permissions and
 
 ## In-game usage
 
-- Public: `@豆包 前面有什么实体？` or `@doubao 前面有什么方块？`
+- Public: `@豆包 前面有什么实体？` or `@gpt 前面有什么方块？`
 - Private: `/msg 豆包 前面有什么方块？`
 - A wake alias **must be followed by question text**; bare `@豆包` does not trigger a request.
 - OP/admin only (with MCP configured): server queries and commands, e.g. `@豆包 用 MCP 看一下服务器状态`, `@豆包 执行命令 list`.
